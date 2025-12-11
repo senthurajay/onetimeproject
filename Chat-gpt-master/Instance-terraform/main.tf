@@ -33,7 +33,7 @@ resource "aws_security_group" "Jenkins-sg" {
 resource "aws_instance" "web" {
   ami                    = "ami-087d1c9a513324697"  #change your ami value according to your aws instance
   instance_type          = "t2.large"
-  key_name               = "resources"
+  key_name               = "resource"
   vpc_security_group_ids = [aws_security_group.Jenkins-sg.id]
   user_data              = templatefile("./script.sh", {})
 
